@@ -22,8 +22,8 @@
       crossorigin
     />
     <title>Spellbound — The Sorting Hat by Mayumi Shehara</title>
-    <link rel="stylesheet" href="styles.css?v=book" />
-    <script type="module" src="app.js?v=2"></script>
+    <link rel="stylesheet" href="styles.css?v=hall" />
+    <script type="module" src="app.js?v=hall"></script>
   </head>
   <body>
     <header>
@@ -44,6 +44,18 @@
         >Spellbound
       </div>
       <nav>
+        <button id="motion" aria-label="Pause motion" title="Pause motion">
+          <svg
+            width="16"
+            height="16"
+            viewBox="0 0 16 16"
+            fill="currentColor"
+            aria-hidden="true"
+          >
+            <path class="pause" d="M3 2h3v12H3zM10 2h3v12h-3z" />
+            <path class="play" d="M3 1l11 7-11 7z" />
+          </svg>
+        </button>
         <button id="info">How it works</button
         ><a class="source" href="https://github.com/mayucodes/spellbound"
           ><svg
@@ -62,13 +74,21 @@
     </header>
     <main>
       <section class="hero">
+        <div class="hall-scene" aria-hidden="true">
+          <img
+            src="sorting-hat.jpg"
+            alt=""
+            fetchpriority="high"
+            width="1280"
+            height="720"
+          />
+          <div class="lights">
+            <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+          </div>
+        </div>
         <div class="intro">
-          <div class="tag">A Hogwarts sorting ceremony</div>
-          <h1>The Sorting <em>Hat</em></h1>
-          <p>
-            Where would your code feel at home? Enter a GitHub username to sort
-            public repositories into the four Hogwarts houses.
-          </p>
+          <h1>The Sorting Hat</h1>
+          <p>Which Hogwarts house does your code belong to?</p>
           <form id="lookup" novalidate>
             <svg
               aria-hidden="true"
@@ -94,34 +114,10 @@
           <button id="demo">Try a sample profile</button>
           <div id="msg" role="status"></div>
         </div>
-        <figure aria-label="The Sorting Hat in the Great Hall">
-          <div class="print">
-            <img
-              src="sorting-hat.jpg"
-              width="1280"
-              height="720"
-              alt="The Sorting Hat beneath four house banners in the Great Hall"
-              fetchpriority="high"
-            />
-          </div>
-          <svg
-            class="flourish"
-            aria-hidden="true"
-            viewBox="0 0 180 28"
-            fill="none"
-            stroke="currentColor"
-          >
-            <path
-              d="M2 14H48q17 0 26-9l9 9-9 9q-9-9-26-9M178 14H132q-17 0-26-9l-9 9 9 9q9-9 26-9M78 14L90 2l12 12-12 12Z"
-            />
-            <path fill="currentColor" d="m86 14 4-6 4 6-4 6z" />
-            <circle cx="35" cy="14" r="2" />
-            <circle cx="145" cy="14" r="2" />
-          </svg>
-        </figure>
       </section>
       <section class="panel" id="hall">
         <h2 class="ornament" id="heading" tabindex="-1">The Four Houses</h2>
+        <div id="verdict" hidden></div>
         <div
           class="houses"
           id="cards"

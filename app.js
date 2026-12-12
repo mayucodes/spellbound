@@ -138,15 +138,48 @@ function render() {
   visible.forEach(renderRepo);
 }
 
+// A draw celebrates every leader. Repository scores stay unchanged.
+function revealLeaders() {
+  const verdict = get("verdict");
+  verdict.replaceChildren();
+  verdict.hidden = !repositories.length;
+  if (verdict.hidden) return;
+  const counts = houses.map(
+    (house) => repositories.filter((repo) => repo.house === house).length,
+  );
+  const high = Math.max(...counts);
+  const leaders = houses.filter((house, index) => counts[index] === high);
+  const emblems = add(verdict, "div");
+  for (const house of leaders) emblems.append(makeCrest(house));
+  const names = new Intl.ListFormat("en").format(
+    leaders.map((house) => house.name),
+  );
+  const announcement = add(verdict, "p", names + "!");
+  if (leaders.length === 1) announcement.dataset.house = leaders[0].name;
+  add(
+    verdict,
+    "small",
+    leaders.length > 1
+      ? "A tie with " +
+          high +
+          (high === 1 ? " repository each" : " repositories each")
+      : high +
+          " of " +
+          repositories.length +
+          (repositories.length === 1 ? " repository" : " repositories") +
+          " sorted here",
+  );
+}
 function display(data, label) {
   repositories = data.map(sortRepo);
   selectedHouse = null;
   heading.textContent = label;
+  revealLeaders();
   render();
   if (data.length) {
     message.textContent = "";
     heading.focus({ preventScroll: true });
-    heading.scrollIntoView({ block: "start" });
+    get("hall").scrollIntoView({ block: "start" });
   }
 }
 
@@ -212,3 +245,16 @@ document
   .querySelectorAll("[data-about]")
   .forEach((button) => button.addEventListener("click", about));
 get("close").addEventListener("click", () => get("modal").close());
+
+const motion = get("motion");
+const preference = matchMedia("(prefers-reduced-motion: reduce)");
+function setPaused(paused) {
+  document.body.classList.toggle("paused", paused);
+  motion.title = paused ? "Resume motion" : "Pause motion";
+  motion.setAttribute("aria-label", motion.title);
+}
+setPaused(preference.matches);
+preference.addEventListener("change", (event) => setPaused(event.matches));
+motion.addEventListener("click", () =>
+  setPaused(!document.body.classList.contains("paused")),
+);
