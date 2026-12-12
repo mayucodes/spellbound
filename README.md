@@ -1,4 +1,4 @@
-# Spellbound — The Sorting Hat
+# Spellbound - The Sorting Hat
 
 [Try Spellbound](https://mayucodes.github.io/spellbound/) · [Mayumi Shehara](https://github.com/mayucodes)
 
