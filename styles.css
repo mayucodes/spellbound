@@ -1,0 +1,491 @@
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+  background: #090e1b;
+  color: #faf0da;
+  font: 16px/1.55 system-ui;
+}
+header,
+footer,
+nav,
+form,
+.row,
+.brand,
+.houses button {
+  display: flex;
+  align-items: center;
+}
+header,
+footer,
+.row {
+  justify-content: space-between;
+}
+header,
+footer {
+  padding: 18px 7%;
+  border-bottom: 1px solid #b8915440;
+}
+header {
+  background: #090d18;
+}
+button,
+a {
+  cursor: pointer;
+  color: inherit;
+}
+button,
+input {
+  font: inherit;
+}
+button {
+  background: none;
+  border: 0;
+  padding: 0;
+}
+button:hover,
+a:hover {
+  color: #ffda8d;
+}
+button:focus-visible,
+a:focus-visible,
+input:focus-visible {
+  outline: 2px solid #ffd891;
+  outline-offset: 3px;
+}
+.brand {
+  gap: 12px;
+  font: 24px Georgia;
+  color: #f6d698;
+}
+nav {
+  gap: 30px;
+  font-size: 14px;
+}
+.hero {
+  padding: 5.3vw 7% 5vw;
+  min-height: 40vw;
+  display: flex;
+  align-items: center;
+}
+.intro {
+  width: 46%;
+}
+.tag {
+  font: bold 12px system-ui;
+  color: #dfbb79;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+}
+h1,
+h2,
+h3 {
+  font: normal 32px Georgia;
+  margin: 0;
+}
+h1 {
+  font-size: clamp(54px, 5.75vw, 108px);
+  letter-spacing: -0.05em;
+  line-height: 1.03;
+  margin: 20px 0;
+  color: #ffe4a7;
+}
+p {
+  color: #c3c6d2;
+  margin: 10px 0 24px;
+}
+.intro p {
+  font-size: clamp(16px, 1.3vw, 22px);
+  max-width: 25em;
+}
+form {
+  background: #101624;
+  border: 1px solid #907853;
+  padding: 6px 6px 6px 15px;
+  border-radius: 10px;
+  gap: 10px;
+  max-width: 540px;
+}
+input {
+  width: 0;
+  flex: 1;
+  background: none;
+  border: 0;
+  color: white;
+  min-width: 0;
+}
+input::placeholder {
+  color: #b9bac6;
+}
+.gold {
+  background: linear-gradient(#f9dc9b, #dbac62);
+  color: #241705;
+  border-radius: 6px;
+  padding: 12px 19px;
+  font-weight: 650;
+  font-size: 15px;
+}
+.gold:hover {
+  color: black;
+  filter: brightness(1.1);
+}
+#demo {
+  color: #e7c68b;
+  font-size: 14px;
+  margin-top: 18px;
+  border-bottom: 1px dotted;
+}
+.panel {
+  padding: 18px 7% 55px;
+}
+.ornament {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 22px;
+  text-align: center;
+  margin-bottom: 26px;
+}
+.ornament:before,
+.ornament:after {
+  content: "";
+  height: 1px;
+  background: linear-gradient(90deg, transparent, #987645);
+  flex: 1;
+}
+.ornament:after {
+  transform: rotate(180deg);
+}
+.houses {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 16px;
+}
+.houses button {
+  background: linear-gradient(115deg, var(--bg), #101523);
+  border: 1px solid color-mix(in srgb, var(--c) 40%, transparent);
+  border-radius: 12px;
+  padding: 24px 1.3vw;
+  gap: 1vw;
+  text-align: left;
+}
+.houses button:hover,
+.houses button[aria-pressed="true"] {
+  border-color: var(--c);
+}
+.houses b {
+  font: normal clamp(19px, 1.62vw, 32px) Georgia;
+  color: var(--c);
+}
+small {
+  display: block;
+  font-size: 14px;
+  color: #c8c9d3;
+  margin-top: 5px;
+}
+.houses .crest {
+  width: 5vw;
+  flex: none;
+}
+footer {
+  font-size: 13px;
+  color: #aeb2c0;
+  border-top: 1px solid #ffffff1c;
+  gap: 20px;
+}
+dialog {
+  width: min(520px, 92vw);
+  background: #11192c;
+  color: #ffdfa1;
+  border: 1px solid #977844;
+  border-radius: 16px;
+  padding: 30px;
+}
+dialog::backdrop {
+  background: #050812cc;
+}
+dialog p {
+  white-space: pre-line;
+}
+#results {
+  margin-top: 30px;
+}
+article {
+  border-top: 1px solid #ffffff26;
+  padding: 19px 0;
+  overflow-wrap: anywhere;
+}
+article b {
+  color: var(--c);
+}
+article p {
+  margin: 6px 0;
+}
+.row {
+  gap: 14px;
+  flex-wrap: wrap;
+  margin-bottom: 18px;
+}
+.row button {
+  color: #eac381;
+}
+#msg {
+  color: #ffcd99;
+  margin-top: 10px;
+  font-size: 14px;
+}
+h2 {
+  font-size: clamp(24px, 2.4vw, 44px);
+}
+@media (max-width: 1050px) {
+  .houses {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .houses button {
+    padding: 18px;
+    gap: 14px;
+  }
+  .houses .crest {
+    width: 52px;
+  }
+  .intro {
+    width: 50%;
+  }
+  form svg {
+    display: none;
+  }
+  .gold {
+    padding: 11px;
+  }
+}
+@media (max-width: 760px) {
+  header,
+  footer {
+    padding: 15px 5%;
+  }
+  .brand {
+    font-size: 19px;
+    gap: 6px;
+  }
+  nav {
+    gap: 12px;
+    font-size: 13px;
+  }
+  nav button:last-child {
+    display: none;
+  }
+  .hero {
+    padding: 59vw 5% 25px;
+  }
+  .intro {
+    width: 100%;
+    text-align: center;
+  }
+  .intro p,
+  form {
+    margin-inline: auto;
+  }
+  h1 {
+    font-size: 12vw;
+    margin: 12px 0;
+  }
+  .panel {
+    padding: 10px 5% 30px;
+  }
+  .houses {
+    gap: 10px;
+  }
+  .houses button {
+    flex-direction: column;
+    text-align: center;
+    gap: 8px;
+    padding: 16px 4px;
+  }
+  .houses b {
+    font-size: 20px;
+  }
+  small {
+    font-size: 13px;
+  }
+  footer {
+    flex-wrap: wrap;
+  }
+  .tag {
+    font-size: 11px;
+  }
+  .ornament {
+    gap: 10px;
+  }
+  .gold {
+    font-size: 14px;
+  }
+  input {
+    font-size: 16px;
+  }
+}
+
+.hero {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  background:
+    radial-gradient(ellipse at 53% 25%, #231c45, transparent 65%), #090e1b;
+}
+.hero:before {
+  content: "";
+  position: absolute;
+  inset: 0 -6% 0 35%;
+  z-index: -1;
+  background:
+    linear-gradient(
+      0deg,
+      #090e1b 0%,
+      transparent 14%,
+      transparent 88%,
+      #090e1b55
+    ),
+    linear-gradient(
+      90deg,
+      #090e1b 0%,
+      transparent 37%,
+      transparent 85%,
+      #090e1b88
+    ),
+    url(sorting-hat.jpg?v=great-hall) center / cover no-repeat;
+  mask-image: linear-gradient(90deg, transparent, #000 31%);
+}
+.hero:after {
+  position: absolute;
+  content: "✦";
+  color: #d4af69;
+  top: 12%;
+  left: 47%;
+  text-shadow:
+    3vw 8vw 3px #dec595,
+    -44vw 9vw 1px #e2c795,
+    5vw 24vw 2px #d4af69,
+    -18vw 28vw 2px #d4af69,
+    46vw 1vw 1px #dec595;
+  pointer-events: none;
+}
+footer {
+  flex-wrap: wrap;
+}
+@media (max-width: 760px) {
+  .hero {
+    background: #090e1b;
+  }
+  .hero:before {
+    inset: 0 0 auto;
+    height: 57vw;
+    background:
+      linear-gradient(0deg, #090e1b, transparent 14%),
+      url(sorting-hat.jpg?v=great-hall) center / cover no-repeat;
+    mask-image: none;
+    border-radius: 0;
+  }
+  .hero:after {
+    display: none;
+  }
+}
+
+.crest,
+#detail-crest,
+article b img {
+  filter: drop-shadow(0 3px 5px #0005);
+}
+#detail-crest {
+  width: 82px;
+  float: right;
+  margin: 0 0 12px 12px;
+}
+article b {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 6px;
+}
+article b img {
+  width: 36px;
+  height: 36px;
+}
+@media (max-width: 760px) {
+  .houses .crest {
+    width: 68px;
+  }
+  #detail-crest {
+    width: 58px;
+  }
+}
+
+[data-house="Gryffindor"] {
+  --c: #ffb69d;
+  --bg: #531b27;
+}
+[data-house="Ravenclaw"] {
+  --c: #a5d7ff;
+  --bg: #12345a;
+}
+[data-house="Hufflepuff"] {
+  --c: #ffdc88;
+  --bg: #523b14;
+}
+[data-house="Slytherin"] {
+  --c: #97dfbb;
+  --bg: #103e36;
+}
+[hidden] {
+  display: none;
+}
+#heading {
+  overflow-wrap: anywhere;
+  scroll-margin-top: 1rem;
+}
+#heading:focus-visible {
+  outline: 2px solid #ffd891;
+}
+button {
+  min-height: 32px;
+}
+.houses button[aria-pressed="true"] {
+  box-shadow: inset 0 0 0 2px var(--c);
+}
+.houses button[aria-pressed="true"] small::before {
+  content: "✓ ";
+}
+.houses button {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.row button {
+  min-height: 40px;
+}
+article h4 {
+  font: normal clamp(1.3rem, 2vw, 2rem) Georgia;
+  margin: 0;
+}
+#msg:empty {
+  margin: 0;
+}
+@media (max-width: 380px) {
+  form {
+    flex-wrap: wrap;
+    padding: 10px;
+  }
+  form input {
+    width: 100%;
+    flex: auto;
+    min-height: 36px;
+  }
+  form button {
+    width: 100%;
+  }
+  header {
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+  .houses b {
+    font-size: 17px;
+  }
+}
