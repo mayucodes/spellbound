@@ -4,7 +4,7 @@
     <meta charset="utf-8" />
     <meta
       http-equiv="Content-Security-Policy"
-      content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; connect-src https://api.github.com; base-uri 'none'; form-action 'none'"
+      content="default-src 'none'; script-src 'self'; font-src 'self'; style-src 'self'; img-src 'self'; connect-src https://api.github.com; base-uri 'none'; form-action 'none'"
     />
     <meta name="referrer" content="no-referrer" />
     <meta name="viewport" content="width=device-width,initial-scale=1" />
@@ -14,8 +14,15 @@
       name="description"
       content="Discover which Hogwarts houses your public GitHub repositories belong to. A fan project by Mayumi Shehara."
     />
+    <link
+      rel="preload"
+      href="garamond.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
     <title>Spellbound — The Sorting Hat by Mayumi Shehara</title>
-    <link rel="stylesheet" href="styles.css" />
+    <link rel="stylesheet" href="styles.css?v=book" />
     <script type="module" src="app.js?v=2"></script>
   </head>
   <body>
@@ -37,17 +44,30 @@
         >Spellbound
       </div>
       <nav>
-        <button id="info">How it works</button><button data-about>About</button>
+        <button id="info">How it works</button
+        ><a class="source" href="https://github.com/mayucodes/spellbound"
+          ><svg
+            aria-hidden="true"
+            width="22"
+            height="22"
+            viewBox="0 0 24 24"
+            fill="currentColor"
+          >
+            <path
+              d="M12 0a12 12 0 0 0-3.8 23.4c.6.1.8-.3.8-.6v-2.3c-3.3.7-4-1.4-4-1.4-.5-1.4-1.3-1.7-1.3-1.7-1.1-.8.1-.8.1-.8 1.2.1 1.9 1.3 1.9 1.3 1 1.9 2.7 1.4 3.4 1 .1-.8.4-1.3.8-1.6-2.7-.3-5.5-1.3-5.5-6A4.7 4.7 0 0 1 5.6 8c-.1-.3-.5-1.5.1-3.2 0 0 1-.3 3.3 1.2a11 11 0 0 1 6 0c2.3-1.5 3.3-1.2 3.3-1.2.6 1.7.2 2.9.1 3.2a4.7 4.7 0 0 1 1.2 3.3c0 4.7-2.8 5.7-5.5 6 .5.4.9 1.1.9 2.2v3.3c0 .3.2.7.8.6A12 12 0 0 0 12 0"
+            /></svg
+          ><span>View source</span></a
+        >
       </nav>
     </header>
     <main>
       <section class="hero">
         <div class="intro">
-          <div class="tag">✦ &nbsp; The GitHub ceremony &nbsp; ✦</div>
-          <h1>The Sorting Hat</h1>
+          <div class="tag">A Hogwarts sorting ceremony</div>
+          <h1>The Sorting <em>Hat</em></h1>
           <p>
-            Which Hogwarts house does your code belong to? Let the Hat sort your
-            public GitHub repositories.
+            Where would your code feel at home? Enter a GitHub username to sort
+            public repositories into the four Hogwarts houses.
           </p>
           <form id="lookup" novalidate>
             <svg
@@ -55,7 +75,7 @@
               width="22"
               height="22"
               viewBox="0 0 24 24"
-              fill="#d5d7df"
+              fill="currentColor"
             >
               <path
                 d="M12 0a12 12 0 0 0-3.8 23.4c.6.1.8-.3.8-.6v-2.3c-3.3.7-4-1.4-4-1.4-.5-1.4-1.3-1.7-1.3-1.7-1.1-.8.1-.8.1-.8 1.2.1 1.9 1.3 1.9 1.3 1 1.9 2.7 1.4 3.4 1 .1-.8.4-1.3.8-1.6-2.7-.3-5.5-1.3-5.5-6A4.7 4.7 0 0 1 5.6 8c-.1-.3-.5-1.5.1-3.2 0 0 1-.3 3.3 1.2a11 11 0 0 1 6 0c2.3-1.5 3.3-1.2 3.3-1.2.6 1.7.2 2.9.1 3.2a4.7 4.7 0 0 1 1.2 3.3c0 4.7-2.8 5.7-5.5 6 .5.4.9 1.1.9 2.2v3.3c0 .3.2.7.8.6A12 12 0 0 0 12 0"
@@ -69,13 +89,36 @@
               autocapitalize="none"
               spellcheck="false"
               autocomplete="off"
-            /><button class="gold" type="submit">
-              <span aria-hidden="true">✦</span> Sort my repos
-            </button>
+            /><button class="gold" type="submit">Sort my repos</button>
           </form>
           <button id="demo">Try a sample profile</button>
           <div id="msg" role="status"></div>
         </div>
+        <figure aria-label="The Sorting Hat in the Great Hall">
+          <div class="print">
+            <img
+              src="sorting-hat.jpg"
+              width="1280"
+              height="720"
+              alt="The Sorting Hat beneath four house banners in the Great Hall"
+              fetchpriority="high"
+            />
+          </div>
+          <svg
+            class="flourish"
+            aria-hidden="true"
+            viewBox="0 0 180 28"
+            fill="none"
+            stroke="currentColor"
+          >
+            <path
+              d="M2 14H48q17 0 26-9l9 9-9 9q-9-9-26-9M178 14H132q-17 0-26-9l-9 9 9 9q9-9 26-9M78 14L90 2l12 12-12 12Z"
+            />
+            <path fill="currentColor" d="m86 14 4-6 4 6-4 6z" />
+            <circle cx="35" cy="14" r="2" />
+            <circle cx="145" cy="14" r="2" />
+          </svg>
+        </figure>
       </section>
       <section class="panel" id="hall">
         <h2 class="ornament" id="heading" tabindex="-1">The Four Houses</h2>
@@ -91,9 +134,8 @@
     </main>
     <footer>
       <span
-        >Made by
-        <a href="https://github.com/mayucodes">Mayumi Shehara (@mayucodes)</a> ·
-        Unofficial fan project</span
+        >A fan project by
+        <a href="https://github.com/mayucodes">Mayumi Shehara</a></span
       ><button data-about>About & privacy</button>
     </footer>
     <dialog aria-labelledby="title" aria-describedby="bodyText" id="modal">
