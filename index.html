@@ -14,15 +14,8 @@
       name="description"
       content="Discover which Hogwarts houses your public GitHub repositories belong to. A fan project by Mayumi Shehara."
     />
-    <link
-      rel="preload"
-      href="garamond.woff2"
-      as="font"
-      type="font/woff2"
-      crossorigin
-    />
     <title>Spellbound — The Sorting Hat by Mayumi Shehara</title>
-    <link rel="stylesheet" href="styles.css?v=folio" />
+    <link rel="stylesheet" href="styles.css?v=quiet" />
     <script type="module" src="app.js?v=hall"></script>
   </head>
   <body>
@@ -87,7 +80,7 @@
           </div>
         </div>
         <div class="intro">
-          <h1><em>The</em> Sorting Hat</h1>
+          <h1>The Sorting Hat</h1>
           <p>Which Hogwarts house does your code belong to?</p>
           <form id="lookup" novalidate>
             <svg
@@ -109,7 +102,12 @@
               autocapitalize="none"
               spellcheck="false"
               autocomplete="off"
-            /><button type="submit">Sort my repos</button>
+            /><button type="submit">
+              Sort my repos
+              <svg aria-hidden="true" width="19" height="18" viewBox="0 0 19 18" fill="none" stroke="currentColor" stroke-width="1.5">
+                <path d="M1 9h16m-6-6 6 6-6 6" />
+              </svg>
+            </button>
           </form>
           <button id="demo">Try a sample profile</button>
           <div id="msg" role="status"></div>
