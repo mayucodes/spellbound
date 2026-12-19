@@ -1,8 +1,9 @@
 :root {
-  --paper: #fff;
-  --ink: #191919;
-  --muted: #595959;
-  --rule: #dededb;
+  color-scheme: dark;
+  --paper: #141413;
+  --ink: #f3f2ee;
+  --muted: #bcbcb6;
+  --rule: #383835;
   --width: min(90%, 1200px);
 }
 * {
@@ -263,7 +264,7 @@ input:focus-visible {
   outline: none;
 }
 input::placeholder {
-  color: #676767;
+  color: #a6a6a1;
 }
 form button, #close {
   font-size: 0.95rem;
@@ -298,7 +299,7 @@ form button:hover, #close:hover, nav button:hover, .source:hover {
 }
 #msg {
   grid-column: 2;
-  color: #862e32;
+  color: #ffa39b;
   overflow-wrap: anywhere;
 }
 #msg:empty {
@@ -324,16 +325,16 @@ footer {
   margin-top: 25px;
 }
 [data-house="Gryffindor"] {
-  --house: #892e25;
+  --house: #ef9489;
 }
 [data-house="Ravenclaw"] {
-  --house: #1d4771;
+  --house: #90b9e6;
 }
 [data-house="Hufflepuff"] {
-  --house: #815609;
+  --house: #ebc26b;
 }
 [data-house="Slytherin"] {
-  --house: #1b5741;
+  --house: #82c9aa;
 }
 .houses button {
   display: flex;
@@ -441,7 +442,7 @@ article h4 {
 }
 article a,
 footer a {
-  text-decoration-color: var(--rule);
+  text-decoration-color: #82827c;
   text-underline-offset: 4px;
 }
 article p {
